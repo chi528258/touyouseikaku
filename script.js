@@ -1,19 +1,44 @@
-function updateMeta(){
-  const name=document.getElementById('clientName').value.trim();
-  const date=document.getElementById('birthDate').value;
-  const birth=date ? new Date(date+'T00:00:00').toLocaleDateString('ja-JP') : '';
-  document.querySelectorAll('.report-meta').forEach(el=>{
-    el.textContent=[name,birth].filter(Boolean).join('　｜　');
-  });
+const readings = {
+"庚午":{title:"一心不乱に目標に向かう努力家",text:"赤く燃え上がる鉄の塊を表します。鉄を叩いて伸ばす作業では精錬された技術が必要なように、繊細な神経をもった人です。直感も冴えているので人の心や物事の行方に敏感です。それゆえに気を使い、ストレスとなって爆発する短気なところもあります。負けず嫌いでもありますから、ライバルがいると、さらなる高みが望めるでしょう。特に色情問題に気をつければ、ご縁には恵まれるようです。"},
+"辛未":{title:"情報に敏感で地性豊かな物知りさん",text:"夏の砂浜に流れ着いた宝石を表します。素朴で控えめな印象ですが、情熱的でわがままな面があります。情報に敏感で収集癖があるので、文筆業に向いています。博識な面が重宝され、先生など教える側に就く人も多いです。自分だけではなく、他人の才能を磨くのも得意なのです。また、「二足の草鞋を履く」タイプですから、本業と副業ともに成功することも。わがままさがゆき過ぎなければ、早婚できます。"},
+"壬申":{title:"秀麗で華やかで注目を浴びる人",text:"初秋の澄んだ水や河を表します。好奇心旺盛な上、流行にも敏感でお喋りも大好き。人あたりがよく愛嬌のある人が多い印象ですが、神経質で潔癖症な人もいます。サービス業全般、営業職や人と対面する仕事、声を活かしたアナウンサーやナレーターなどが向いています。若い頃から上司や周囲に可愛がられて引き上げられていくタイプ。一途で長い恋愛のすえ、結婚に至る場合が多いでしょう。"},
+"癸酉":{title:"気配りができる親切な苦労人",text:"初秋に降る、暑さを和らげる雨を表します。若い頃に苦労した人は広い視点をもち、分け隔てなく人に接します。「一か八か」の波乱万丈な人生を歩んでいくので、忍耐強い人が多いです。ひとつの道を追求すれば成功が早いタイプ。また、洞察力と想像力に長けているので、推理作家や弁護士などにも向いています。責任感の強さから女性は良妻賢母、男性は育児に積極的な「イクメン」の人が多くなります。"},
+"甲戌":{title:"思いやりがある節約家",text:"秋の紅葉した木々を表します。人間味あふれる温かさのある人ですが、保守的で合理主義な性格から無駄を嫌います。ケチと周囲から嫌われないようほどほどに。好き嫌いが激しいですが、自分が嫌われることを強く恐れるので本音は隠します。世話好きな人も多く、保育士・福祉介護職に就くと◎。また、家業を引き継ぐ、婚活などの養子縁組にも縁があります。誘惑に弱い傾向があるので、色情に気をつけて。"},
+"乙亥":{title:"信念を貫く現実主義者",text:"冬越えをするためにエネルギーを蓄える草花を表します。どんな困難にも負けずに進むパワーがあります。一度決めたことは揺るがないので、柔軟性がないと思われるかも。度を過ぎると人が離れてしまいますから、円滑な人間関係作りに気をつけましょう。先の先まで読み取って最も安全な策を分析する能力があり、プロデューサーや企画開発などが向いています。男女ともに堅実で家庭円満満足タイプです。"},
+"壬午":{title:"自然と目立つ夢見がちな人",text:"きらきらと輝く真夏の海を表します。飾り気がなく目立ちたくないけれども、人前に立たないといけない立場に押し上げられがち。一見、能天気そうに見えますが、内面では想像を膨らませるタイプ。非日常の世界や仮想現実を楽しみますので、YouTuberや漫画家など人に夢を与えるようなエンターテイメント系の仕事が向いています。仕事を優先しがちなので、家庭が寂しくなってしまいそうです。"},
+"癸未":{title:"純粋な心をもつ平和主義者",text:"暑い夏の大地を冷やすスコールを表します。親切なタイプですが、疑い深いところも。一度心を許した相手にはとことん気を許す一方で、裏切られたときの恨みは強く、過去をずっと根にもつ人です。ただ、トラブルは嫌うため表に出しません。目立つことは苦手で、相手に合わせながらサポートすることが得意。感受性豊かでソフトな印象を与えるので接客業が向いています。慎重な面から晩婚傾向です。"},
+"甲申":{title:"忙しく飛び回っている気まぐれ屋",text:"秋の大木を表します。知性があり記憶力もよく頭が切れるので、この相手に嘘はつけないでしょう。理屈が多く、うんちく屋という一面もあります。常に発展や成長を目指し、さまざまなところに意識を張り巡らせています。思い立ったら行動するので、所在をつかみにくく引っ越しや出張などの移動も多いタイプ。一定しない気質をもっていることから、結婚・離婚・再婚を何度か経験するかもしれません。"},
+"乙酉":{title:"いるだけで癒やされ安心できる人",text:"美しく咲く秋の花を表します。野花のようなイメージで、穏やかなムードが漂っています。人を疑わず支え、サポートすることに長けている自己犠牲型。看護師や介護職など献身的な仕事が向いています。頑張り屋さんで無理をし過ぎてしまい、体調を崩しがち。本音を隠しがちなので気づいた頃には手遅れとならないように自己管理を。相手に尽くし過ぎて騙されないよう気をつければ、安定した家庭を築けます。"},
+"丙戌":{title:"内面に野心を秘めたのんびり屋",text:"沈みゆく秋の夕陽を表します。西日は最後のパワーを振り絞って輝くので、個性豊かな人が多いです。また西日の温かさや穏やかさで周囲をほっとさせます。得意分野を活かして注目を浴びる、今までなかったようなモノを開発して賞賛されるなど才能もあります。夢見がちで理想が高くなってしまうので、思い描くだけではなく実現しましょう。ひとり時間が好きで、晩婚になるか、別居婚などに向いています。"},
+"丁亥":{title:"切り替えの早い楽天家",text:"冬の始まりの灯を表します。イルミネーションのように、周囲を照らしてこそ自分が輝きます。冷静さがあり動じないタイプで、物事をフラットに見渡せるバランスの良い人です。几帳面さや感性の豊かさを活かした細やかな仕事が向いています。職を転々とし一生定せず、落ち着くまではふらふらしがちですが、一度腰を据えれば大器晩成タイプ。束縛を嫌うので、似た者同士なら付き合いが長くなるでしょう。"},
+"戊子":{title:"人情の深い親分気質な人",text:"雪山や氷の張った湖を表します。堅く動かなさそうな印象で、大物の風格をもちます。与えられた仕事や課題を淡々とこなし、正義感も強いので公務員や管理職などに向いています。何でもストレートに受けとめる、冗談の通じないタイプです。歯に衣着せぬ発言で周囲の誤解を生むこともありますが、気が小さい一面もあるので、すぐに謝り和解も早いでしょう。恋愛面では、遠慮のない物言いに気をつけて。"},
+"己丑":{title:"本音と建前を使い分ける野心家",text:"霜に覆われた大地や田畑を表します。上には霜、下には肥沃な大地や田畑ということですから、二面性をもっています。外面では愛想も良く温厚な面倒見のいい人ですが、内面には激しい想いを強く秘めています。欲深いのに、欲深く見せないという賢さもあります。計算が早く得意なので、FPや会計士・税理士などに向いています。自由人なところがあり、外出ばかりで家庭に収まりにくい人が多いでしょう。"},
+"庚寅":{title:"器の大きな頼れる相談役",text:"春の終わりの穏やかな海や大河を表します。物腰柔らかく堂々とした雰囲気。寛大で面倒見がよく、相談役や交渉事に長けています。情にもろいので、強い意志をもたないと周囲に流されてしまいますが、古風な性質から、上下関係を重んじないなど礼儀のない相手には勢いをもって押し流すという面もあります。恋愛面では、穏やかな性質が優位に出れば安泰ですが、強引な面が強く出るとトラブルに。"},
+"辛卯":{title:"周囲に可愛がられる輝きの人",text:"春の光を浴びた宝石を表します。気品があり礼儀正しく、人あたりが良いです。人を喜ばせることが好きで、交友関係も広いでしょう。しかし内面に違う感情をもつことが多く、気分や行動に多少ムラがありそう。情緒不安定を感じたらストレス解消法で緩和して。美しいもの、きらきらとしたもの、可愛いものが好きなので、天然石や宝石に携わる仕事やデザイナーに向いています。早婚の人が多い傾向です。"},
+"壬辰":{title:"自分は自分、他人は他人と割り切る",text:"春の木を切る斧を表します。どうしたら木を傷めずに上手に切れるか見通す力があります。教養があり無駄が嫌い、そして負けず嫌いです。でも、他人の足を引っ張るなど姑息なことはしません。小さなことにこだわらない大らかな心もあり、情にもろいところも。思いついたら即行動で、周囲の話は聞きません。器用貧乏にならないようにご注意。天邪鬼な人が多いので、続かない恋愛を繰り返してしまうでしょう。"},
+"癸巳":{title:"どんな人・環境にも順応できる柔軟性",text:"初夏の雨を表します。若葉を成長させるために降り注ぐ雨なので、涼し気でさっぱりとした雰囲気です。素直で飾らない自然体な面を気に入られ、人からのご縁や導きによって成功に向かいます。洞察力があり、常に頭の中で次の行動を計算できます。したたかな策士ですが、要領のいい人。生まれつき心身が弱い傾向にありますので、無理しないように。気の多いところが欠点で、浮気性なタイプが多いでしょう。"}
+};
+const select = document.getElementById('dayPillar');
+Object.keys(readings).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;select.appendChild(o)});
+function update(){
+ const name=document.getElementById('clientName').value.trim()||'お名前';
+ const date=document.getElementById('birthDate').value||'生年月日未入力';
+ const day=select.value, r=readings[day], star=document.getElementById('centerStar').value;
+ ['nameOne','nameTwo'].forEach(id=>document.getElementById(id).textContent=name);
+ ['dateOne','dateTwo'].forEach(id=>document.getElementById(id).textContent=date);
+ document.getElementById('dayPillarOne').textContent=day;
+ document.getElementById('dayPillarTwo').textContent=day;
+ document.getElementById('dayTitle').textContent=r.title;
+ document.getElementById('dayDescription').textContent=r.text;
+ document.getElementById('centerStarName').textContent=star||'中心星未選択';
 }
-document.getElementById('clientName').addEventListener('input',updateMeta);
-document.getElementById('birthDate').addEventListener('change',updateMeta);
-function printReport(id){
-  updateMeta();
-  document.body.classList.remove('print-one','print-two');
-  document.body.classList.add('printing',id==='report1'?'print-one':'print-two');
-  window.print();
-}
-window.addEventListener('afterprint',()=>{
-  document.body.classList.remove('printing','print-one','print-two');
-});
+document.getElementById('showReport').addEventListener('click',update);
+select.addEventListener('change',update);
+document.getElementById('centerStar').addEventListener('change',update);
+document.getElementById('clientName').addEventListener('input',update);
+document.getElementById('birthDate').addEventListener('change',update);
+function printPage(id){update();document.querySelectorAll('.report-page').forEach(p=>p.classList.remove('printing'));document.getElementById(id).classList.add('printing');window.print();}
+document.getElementById('printOne').addEventListener('click',()=>printPage('pageOne'));
+document.getElementById('printTwo').addEventListener('click',()=>printPage('pageTwo'));
+window.addEventListener('afterprint',()=>document.querySelectorAll('.report-page').forEach(p=>p.classList.remove('printing')));
+update();

@@ -1,20 +1,20 @@
-michibiki 性格鑑定サイト（初期版）
+touyouseikaku サイト初期ファイル
 
-【アップロード方法】
+含まれるファイル
+- index.html：入力画面と鑑定書2ページ
+- style.css：紫・クリーム色のデザイン、A4印刷設定
+- script.js：今回いただいた画像資料の18種類の日柱解説
+
+GitHubへのアップロード
 1. GitHubで touyouseikaku リポジトリを開く
 2. Add file → Upload files
-3. このZIPを解凍し、中の index.html / style.css / script.js / README.txt をまとめて選択
+3. ZIPを解凍し、中の index.html / style.css / script.js / README.txt をアップロード
+   ※ZIPファイル自体ではなく、解凍した4ファイルをアップロードしてください
 4. Commit changes を押す
+5. Settings → Pages → Deploy from a branch → main → /(root) → Save
 
-【公開方法】
-GitHubリポジトリの Settings → Pages → Deploy from a branch → Branch: main / folder: /(root) → Save
-公開URLが表示されるまで少し待ちます。
-
-【PDF保存】
-ページ内の「PDF①を保存」「PDF②を保存」を押し、印刷画面からPDFとして保存します。
-iPhoneでは共有メニューやプリント画面の操作が端末・ブラウザで異なります。
-
-【重要】
-この初期版は鑑定結果の入力・編集と2種類の印刷用レイアウトを備えた土台です。
-生年月日から陰占・蔵干・陽占・陰陽五行を自動計算する機能はまだ入っていません。
-正確な自動計算を実装するには、採用する暦・節入り・蔵干・星の割り当てルールと、照合用の正解データが必要です。
+注意
+- 現段階では日柱は資料登録済み18種類から選択します。生年月日からの自動算出はまだ実装していません。
+- 陽占9マス、蔵干、陰陽・五行の数は編集欄です。
+- 中心星の性格文章は、中心星別の資料をいただいた後に登録できます。
+- PDF保存ボタンはブラウザの印刷機能を使います。iPhoneでは共有メニュー等からPDFとして保存してください。
