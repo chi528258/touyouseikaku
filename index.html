@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efff">
+  <title>michibiki｜性格鑑定</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">michibiki</p>
+    <h1>あなたの性格を知る</h1>
+    <p class="lead">生年月日から、自分らしさを見つめる鑑定シート</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>鑑定情報</h2>
+      <label>お名前（任意）<input id="clientName" type="text" placeholder="お名前"></label>
+      <label>生年月日<input id="birthDate" type="date"></label>
+      <p class="note">※この初期版は鑑定結果を入力・編集して、2種類のPDFに分けて保存するための土台です。命式や星の自動計算は、計算ルールを確認してから追加します。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">REPORT 01</span><h2>命式・星の配置</h2></div>
+        <button class="print-button" onclick="printReport('report1')">PDF①を保存</button>
+      </div>
+      <article id="report1" class="report">
+        <div class="report-title"><p class="brand">michibiki</p><h2>命式・星の配置</h2><p class="report-meta"></p></div>
+        <h3>陰占</h3>
+        <div class="three-columns">
+          <label>年柱<input data-r1 placeholder="年柱"></label>
+          <label>月柱<input data-r1 placeholder="月柱"></label>
+          <label>日柱<input data-r1 placeholder="日柱"></label>
+        </div>
+        <h3>蔵干</h3>
+        <div class="three-columns">
+          <label>年柱の蔵干<input data-r1 placeholder="入力"></label>
+          <label>月柱の蔵干<input data-r1 placeholder="入力"></label>
+          <label>日柱の蔵干<input data-r1 placeholder="入力"></label>
+        </div>
+        <h3>陽占｜人体図の9マス</h3>
+        <div class="star-grid">
+          <input data-r1 aria-label="左上の星" placeholder="星">
+          <input data-r1 aria-label="上中央の星" placeholder="星">
+          <input data-r1 aria-label="右上の星" placeholder="星">
+          <input data-r1 aria-label="左中央の星" placeholder="星">
+          <input data-r1 aria-label="中央の星" placeholder="中心星">
+          <input data-r1 aria-label="右中央の星" placeholder="星">
+          <input data-r1 aria-label="左下の星" placeholder="星">
+          <input data-r1 aria-label="下中央の星" placeholder="星">
+          <input data-r1 aria-label="右下の星" placeholder="星">
+        </div>
+        <div class="two-columns">
+          <div><h3>陰陽の数</h3><label>陽<input data-r1 placeholder="個数"></label><label>陰<input data-r1 placeholder="個数"></label></div>
+          <div><h3>五行の数</h3><label>木<input data-r1 placeholder="個数"></label><label>火<input data-r1 placeholder="個数"></label><label>土<input data-r1 placeholder="個数"></label><label>金<input data-r1 placeholder="個数"></label><label>水<input data-r1 placeholder="個数"></label></div>
+        </div>
+        <p class="report-foot">michibiki｜自分を知り、自分らしく歩むために</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">REPORT 02</span><h2>基本性格</h2></div>
+        <button class="print-button" onclick="printReport('report2')">PDF②を保存</button>
+      </div>
+      <article id="report2" class="report">
+        <div class="report-title"><p class="brand">michibiki</p><h2>基本性格</h2><p class="report-meta"></p></div>
+        <h3>中心星からわかる性格</h3>
+        <textarea data-r2 rows="6" placeholder="中心星から読み取れる性格を入力してください。"></textarea>
+        <h3>日柱からわかる性格</h3>
+        <textarea data-r2 rows="6" placeholder="日柱から読み取れる性格を入力してください。"></textarea>
+        <p class="report-foot">michibiki｜自分を知り、自分らしく歩むために</p>
+      </article>
+    </section>
+  </main>
+  <footer>© michibiki</footer>
+  <script src="script.js"></script>
+</body>
+</html>
